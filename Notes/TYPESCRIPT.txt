@@ -1,0 +1,15 @@
+-Typescript is basically used to add type to variable, to avoid any error.
+-In javascript we dont mention any specific type to the variable, so some developer can assign the String value or some can number - this causes the error.
+- using typescript, we can define the type of variable so while adding another type it throws the warning.
+- while defining type we assign the type in lowercase, since Number, String ito is object.
+
+** union Type means for some variable we can define more than 1 type 
+Example - let user : string | number 
+user="myName"
+user=20 -- both value we can assign.
+
+
+** Type inference - suppose if we dont define any type to varible, but will assign the value  to it, so it will take default that assign value type, 
+Example - let user = 20
+user ="Twnety"  ---- it gives the warning
+ 

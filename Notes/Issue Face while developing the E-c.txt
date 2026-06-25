@@ -1,0 +1,25 @@
+Issue Face while developing the E-commerce product.
+
+- redux does not persist the state, for this we need to use either localstorage or redux persistence library, or backend.
+- to get the cartStore value we ned to create the loadcarts reducer to get the exact cat state.
+- User Specific cart.
+- use the stitch Ai for designing the layout.
+- backend is stable means there is no data updation, hence to reduce the unwanted API call have added extra staleTime : 15 min which will fetch the data from cache instead of getting the fresh data.
+- CORS issue for OPTIONS request.
+- for improve the performance, need to reduce the images Size mostly in AVIF format.
+- To load the FCP data quickly used the fetchPriority-"high", & for LCP like on product listing page loade the images lazly.
+- to reduce the initial bundle size of index.js use the lazy loaded approach for routes & for in between component also.
+- uses the useOptimitic hook to quickly update the UI state before getting the state from server.
+- Reactr remmember the old scroll position, hence when user navigate from 1 to another component page gets render at bottom, so we can resolved this using the window.scrollTo({}) method on page rendering.
+- we can create the custom hook so that we can call this hook in app component or rootLayout so that we dont need to add it in every component.
+-
+
+
+
+Products --> Top bar for category & logout carticon action - pass the category to the ProductListingPage
+ProductListingPage --> fetch all the product from api & each item rgets render using product Item.
+Product item --> had the Link attribute to navigate to see the product details.
+ProductDetails --> on /:id URL we are loading the productDetails component.
+
+
+

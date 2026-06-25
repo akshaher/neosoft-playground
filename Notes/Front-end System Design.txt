@@ -1,0 +1,36 @@
+Front-end System Design
+1) Functional requirement
+  -fetch the products brand
+  -fetch the products basis on brand
+  -manage the cart
+  -pagination to load the products as per requirement
+  -manage the cart state, product state at outer level since it will needed for to many compoenents.
+  - Deifne the API endpoints
+  - product Structure.
+
+2)Non -functional requirement 
+  - web performance -  initial loading page time, how quickly user interaction happens. + SSR + CDN
+CSR - since when we use CSR blank HTML initaily render on webpage to user, then req goes to server to fetch the data, again HTML gest render with data.
+SSR - in server side rendering, static HTML gets created on server itself by taking the static assets from server -DB itself, hence HTML gets quickly render, but when user interact with webpage then rehydration happens. 
+ 	
+  - Traffic load, how many user can visit the page
+  - traffic time day or night or any specific event or any geolocation.
+  - to cache the data.
+  - Web accessibility (A, AA, AAA).
+  - scalability
+  - CDN - deploy the staic content too the edge server which will be nearest from user, so instead of hitting every time req to actual server if data is cached on edge server then it will get from edge server. 
+  - it gives the seamless exp to the user, also improve the latency.
+
+
+3) Scalability -- it means even on too many user req dont down the performance
+  - By Asset Caching via CDN or HTTP caching.
+  - since suppose product images will not change regurarly also product title also not changed those we can store in caching.
+
+
+
+Example - static content - news, blogs, article which has the content like images, content, 
+          medium  -- E-commerce where too may state, too many content, user interaction
+          Dynamic content - Instagram, uber like app which has the more user Interaction also real time communication.
+
+
+ 

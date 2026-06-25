@@ -1,0 +1,51 @@
+Angular Application
+
+-- we have the environment file both for production & development.
+- That get replaced depending in the build creation. for example for development mode it create the env.file - so we can use the config from this file.
+- For production, will use the enc.prod file - we need to set this config in angular.json in file replacement array.
+- We have to avoid the keep sensitive info in this file, since when we create the build of angular app it creats the js bundle which can be exposed in browser by anyone.
+
+- <small> tag is used to show the secondary info like password is wrong, etc... which has the small font size by default.
+
+- @NgModule ({
+imports: [ import the module which is required to particular module],
+declaration: [ declare the all component from this module else component wont appear on UI],
+providers: [if any module level services],
+bootstrap : [starting component]
+})
+
+
+- this.loginForm=this.fb.group({
+email:['', [Validators.minlength,Validators.required]
+})
+
+ -In same way we can pass the custom validator to this filed & for  adding validation will check the pass name in HTML.
+ -this.form.get('email')?errors?.minlength
+
+
+*** HttpClient Observable complete automatically, once it finish the request hence we dont need to unsubscribe it.
+-Example - httpRequest, of, promise (we dont need to unsubscribe)
+- interval, subject, behavioursubject, valueChanges, websocket (we need to  subscribe here, since this wont complete & not unsubscribe internally)
+
+-- get totalPages(){
+} --- this is the getter function in angular, so whenever we used this variable in angular, angular calls this function.
+
+
+-- We can pass the validator to the individual formControl & Group formControl also for that we need to wrap the field inside the formControlName in HTML & need to create the formGroup so we can pass the validator for whole group.
+
+Example - In apply leave form 
+-- User should be apply the leave which will todaet must be equal to or greater than fromDate, so for this we can create the custom validator, which wll compare the date & through the error.
+- so only for these 2 fields, this Vaidator is relevant.
+
+
+-- We can extract the role from token also using the jwtdecode package, so that dont need to store the role in localstorage.
+- any user can change the role from localstorage.
+
+
+
+
+
+
+
+
+

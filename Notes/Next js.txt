@@ -1,0 +1,222 @@
+Next js
+
+- Key Feature of NEXT Js
+1) Fullstack Apps  - we cna write both frontend & backend in the same project using nextjs
+2) React-routing library isn't required for routing configuration, we can setup the routes via the filesysytem
+3) by default nextjs pre render all the component on the server, this helps to send the finished HTML page to the client its great for the SEO.
+
+we can setup the routing in both ways page file based (page routing) or App routing.
+
+
+
+npx create-next-app@latest
+React Server Components:
+1) Server component works for server side for data fetching, routing.
+2) Server component wait for certain operation to be complete before rendering the content.
+3) client component is used to take advantage of hooks.
+
+Routing Convention in Next js.
+- All routes must be live inside the app folder.
+- Route files must be named either page.js or page.tsx
+- Each folder represent a segment of the URL Path
+If all these are followed then files become automatically available as a Route.
+
+-- TO access the file from the root in next js we can add @ instead of  ../
+- whatever we write inside the component page.js that file gets render on UI.
+- we can also add the layout for particular component also, there is root layout file which will be render for all the component routes.
+- for component specific layout file we need to pass the {children} props to the layout  to render the page data inside the layout component.
+- We can also optimize the images in Nectjs project, since it has in built Image element we just need to pass the whole object to this element it has internally the loading="lazy", height width decoding property also even we pass the image format as jpg or png it will render in webp format as optimize image.
+- If that image will render every time on page so this comes under the LCP, so we need to pass the fetch priority to be high to the image element.
+
+React Server component vs Client Component.
+
+-by default next render all the component on server side.
+-because of this we improve the performance of app, since all the content has already render on server, so its readily serve the HTML file directly to the Client.
+- also we improve the SEO of site.
+- we can also create the client component in Next also.
+- since activity like event listener, Hooks, setInterval that all will depend on client browser hence for such activity we need to create the Client component which we can create by adding the "use client" directive at top of component.
+- for those component, we want to be treated as Client component those component needs to be declare with 'use client' directive at the top.
+- but try make separate client component since server component are fast as compare to cc.
+- hence to make usage of server component we should avoid or make client component in efficient way.
+- when the image are rendering on client side it will take thw width & height by default but on server side it wont take the proportion properly so we need to pass the fill attribute to the image element.
+- here we are using the SQLite as a simple db to fetch the meals data.
+- IN normal react project, we use the fetch in useEffect to call the api, in nextjs project we can call from db by writing teh db function.
+- also till data gets fetched we can show the loading indicator, for this we need to setup the loading.js adjacent to that page which call the db fetch function.
+- we also have the suspense component from react, we can pass the fallback text to the suspense element, that fallback text will appear if pass component is fetching the data, we can also pass the text or component to the suspense component.
+- To handle error we have the standard error page, which will trigger of there is any error.
+- not-found - for any unmatch routes also there is standard notfound page.
+- if Meal is not found, in next js there is standard function which will trigger nearest error page.
+- similarly like component to be render on Client side we use the "use client" at top of component, we can run the function on server side by using the "use server" inside the function.
+- In Form on submitting the form it will trigger the action, for that action we can pass the function to be called on submitting the form.
+
+- We cant use the "use client" & "use server" both in same file, so for that we can move the server action function in another file wher we can add "use server" directly on top of component instead of inside function.
+- useFormStatus() - this gives the form status object from which we can use the pending key for form button to show the loading spinner or something else.
+- since all the component are render on server so react takes the content from cache, hence whenever we added something it takes from cache so quickly it dont appear on UI, so to invalidate the cache we have to use the revalidatePath("/meals") function which will validate the passed root URL.
+ 
+***when we generate the build (production build) of next js App
+
+- When we generate the next js build it create the build for whole project & all the files in .next folder but it does include the public folder hence in production build we dont get the data from public folder.
+- so for this we can use the AWS service which is will use the s3 bucket to store the all the content like images stored in S3, for this we have to fetch the images from s3 & whenever we create or add the image that also push to S3.
+
+**Metadata
+
+- Meta is very useful for SEO ranking.
+- whatever metadata is present in layout that will applicable for all the pages.
+- only if that layout is passed to the page.
+- we can also  add the metadata for each page, so that take the priority as compared to layout.
+- for dynamic route we can use also take the value from current object response & pass to the title & description ket by creating the another function.
+
+** Handle the not found page.
+- for showing the notfound page we have the notfound function in next js from "next/navigation"
+-will add the check if particular resource isn't found then will call this function which will trigger the nearest notfound page.
+- if there is not any nearest page then it will trigger the root level notfound page.
+
+** Parallel Route 
+- It means earlier we show the page dynamically by passing the URL
+- so whatever we is there in page.js it will render,
+- so parallel routes means from if we want to show the 2 pages then we need to create folder with @ like - exmapl - @first -> page.js
+@second --> page.js
+we need to pas this component to the component layout, not to root layout.
+-- so this layout will take the folder name which is decorated with @ as a props  to the layout.
+
+- we can also pass the default.js template layout.
+
+
+*** usePathname()
+- it will give the route name after base URL
+- so for adding the active class to the button element we can use this hook & verify the path  to add the class.
+- we also have the path.startsWith(value), for nested URL alos we can add the active class
+Example - localhost:3000/archive/2024/2 --- if we pass the archive  to the href value even there is nested params in  URL still we can show thw active class.
+
+
+**Catch all parameter from URL route.
+Example - initially we take the slug from params.slug by creating the file with [slug]
+- so for getting the multiple parameter from URL like /year/moth/day
+- we can get this by creating the folder with [[...slug]] -- 
+- so by extracting the slug it will return the array which consist of element sequentially with URL param.
+
+
+** Dynamic nested Route
+- Dynamic route means, the route which we take via [slug]
+- so we can also passed the nested route insdie the dynamic routes like
+-news, [slug] , image --
+
+
+* useRouter
+- by using this hook we can navigate to the previous route programmatically 
+- route.back --> need to call this method to jump to the previous route.
+
+
+** Route Groups
+- We can set up the route groups by storing the folder inside the another folder by creating the folder name with (content) like this
+- Example - we want to make the group of archive & news as a single route group we can create the folder (content) & add those folder inside the content.
+
+** API Routes
+- We can create the Api Routes also in next js project.
+- likely we create the page which will render as we go to the specific path.
+- create the api file inside which we can define the different methods also like put, post, delete.
+
+
+
+
+Page Rendering & Database 
+
+- instead of calling the req to backend server to get the data using fetch Api & use too many state to handle the error response, loading page & show the data if data is present.
+- In Nect js we can setup the DB locally & get the data from DB using function in which will call the query directly from function.
+- so using the server component we dont need to hot the req to another backend server.
+- We can show the loading indicator by creating the loading page.
+- if data takes time to load it renders the near by loading page.
+- if we are returning the promise from the DB.
+- so we need to decorate the receiver component with async/ await.
+- but any component that is decorated with "use client", we cannot use the async await on that component.
+- so in such a case we can create the separate client component for those which use the hooks.
+- To show the loading state of UI we can use below approach.
+- if any component taking the time to load then we can wrap that component inside the suspense tag, and pass the fallback text the suspense.
+- or else we have the option of loading page in nexr js.
+- suspense tag we can use to show part of component which is pending.
+where loading page is per route if we fell to resolve the route then that loading page will triggered.
+
+-------------------------------- useFormState / useActionState
+
+** server action in Form Element
+-- we can pass the function to the action attribute in Form element
+- in function we can trigger the api call which will send formdata object to the backend.
+- once we get the response from backend will navigate to another routes using redirect method.
+- also there is useFormStatus Hook to show the loading text on UI, but for this we need to add the "use client" at top.
+- we cannot use the use server inside the client component.
+
+
+
+----------------------------------Understanding the caching in nextjs------------------------
+
+- will see how caching works in nextjs
+- next aggresively caching the server data into internal managable server.
+- In lowest version like 14 of next it caches the data more aggresively, even on refresh we failed ro get the updated data from backend.
+- so getting the fresh data from backend we have the revalidatePath("/new") function, which will on page refresh which gets the fresh data from DB instead of caching.
+-In next v15 by defaukt it dont store the data in cache, but we can set to "force-cache" or "no-store" fro whihc req we have to cache the data or vice-vers.
+-we can pass this configuration with req.
+-also there is configuration for how much time that data will keep fresh.
+-next: {revalidate : 10 } --- till 10 sec after 1st refresh req wont sent even on refreshing the page, since it taking the data from cache, once passed time is complete then req will trigger to get the fresh data.
+- There is also componeent specific property for caching.
+- suppose in a page there is multiple components & for all components we dont want to cache the data or get the fresh data then we can set the variable 
+- export const revalidate =5 -- will stay the data fresh till 5 sec.
+- export const dynamic = "no-store"  - To not storing the data in cache.
+- export const dynamic = 'force-dynamic' -  to get the everytime fresh data.
+- This all aboe config os applicable for whole full page.
+
+- for component specific there is function unstabke_noStore() from "next/cache"
+- whicch do not store the data in  cache component specific.
+- by default when we generate the build, next js cache all the files & static pages & render from .next folder it dont take the data form the DB.
+- so to get fresh the data we need to add the force-dynamic or revalidate function on a page then app gets the fresh data.
+- also if there is any page/component uses the revalidate or always get the fresh data then after generating the build next will also show the which page is dynamic or static.
+- dynamic page will be those on which we used the any method to get the fresh data.
+
+
+---------------------cache Invalidation -----------------------
+
+- revalidatePath('/message') - this will invalidate the cache only for passed route.
+- if we want to invalidate the cache for all nested route then we need to pass the 2nd parameter as 'layout'.
+- since by default its 'page', hence it will invalidate only for passed route.
+- Also in every page we need to pass the revalidatePath('/message') wherever we require the fresh data. so to avoid this we can pass the object with tag to the api call method.
+--> once we add the tag with API.
+-> we can use this tag to invalidate the page like  revalidateTag('msg');
+
+
+- revalidatePath() & revalidateTag we can use when we hit the req to another server.
+- suppose if we are getting the data from local backend we can use cache function provided by 'react' to get the data from cache.
+
+- for this we need to wrap the function inside the cache().  
+- so if any function used multiple times, in app then the function inside the cache will be called only once to save the unwanted api calls or unwanted triggering of method.
+- using cache function we can avoid the data deduplication.
+
+
+
+
+----------------------Optimization in Next js ---------------------
+
+- Image Component in Nextjs - core diff if when we pass the src to the img, in case of image tag we need to pass the whole imported image variable to the Image component.
+- it has default many configuration like loading=lazy, srcSet=..
+- srcset attribute download the image basis on the device, it dont download the full size image if device is small, browser will detect the device accordingly the image gets downloaded as per device size. we can also verify in dev Tool in element section also, there is screen width is mentioned with diff url also.
+- by default next js blocks the the image to render from external source, if we want to unlock this then we need to add the hostname in the next config, henceforth images from mentioned source will render without error.
+- If we are using the image from outsource then we must need to pass the height & width value, else will get an size warning.
+- by default next js Image component convert the other image format from api into Webp or avif format.
+
+
+
+-----------------------------------------------------------
+next-auth - Authentication for next js project.
+
+- Normally, in react, angular app use the traditional approach for authentication like node will return the token, on frontend will store this token in localstorage, & will attach this token with every subsequent req. but this wont works in next js project, since we cant use the browser api in server components.
+- so we need to store this token in cookie & will use this cookie to send with further req.
+- so To reduce this all extra work next js provide the next-auth library.
+- For creating the API route in next app we need to write all config inside the route.js  
+
+
+
+ 
+
+ 
+
+
+
+

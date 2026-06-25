@@ -1,0 +1,18 @@
+How to add the GitHub & JIRA (Atlassian) MCP server in copilot.
+
+1) Go to GitHub.com/mcp 
+2) Insatll the MCP in vs code.
+3) attch the GitHub link & Atlassian project link with Ticket number, it will resolve the bug & commit/push the code also.
+
+
+Ngrx is used to maintain the state globally application.
+
+Flow of Ngrx - Store-> Component -> Dispatch -> Action -> Reducer -> 
+1) In Action file will will define/create the actions which is required.
+2) Reducer is pure function, async function wont happen in reducer, it is responsible to update the state of store. it is used to write the state means, update the state. we cant directly mutate the state, we can edit only via reducer.
+reducer contains the initial state & On method using which we will update the state value.
+In reducer, we neeed to add the buiseness logic for what should be happen on action gets called.
+3) we need to connect the reducer with store, we can do this by passing the reducer to the provided store.
+4) Selector - Selector is used to read the state. it also improve the performance of app, since it memorize the state.
+
+  

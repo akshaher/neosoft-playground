@@ -1,0 +1,723 @@
+We cannot add any capital letter in react app name.
+Command to create new App - npx create-new-app demo --> demo is the app name.
+node_moduels - it consisit of packages.
+public - it is ued to store the assets like images, icon,  fonts.
+src - It consist of main files.
+
+index.js is the entry point for react app.
+App.js - Main functioning file.
+In React component name must be in Uppercase, since lowercase letter treat as HTML element in react. cause we can add the react component like HTML tag element <header></header>.
+- so if we create the component name in small letter then app will confuse what exactly we want, whether react comp or html tag.
+
+
+---------------------------------------------------------
+React Basic
+
+-- when we want to use the incoming props in component then we have to wrap those pros inside the {}.
+
+example - function Child({title, message}){
+<h1>{title}</h1>
+}
+
+-- how to call the function on button click
+1) If we want to call inside button directly onClick={()=> toggelItem(id)}
+2) If we want to call the already created fuction - onClick={handleToggle} - function handleToggle(){} 
+
+---------------------------------------------------------
+
+when returning more than one component we need to add the parenthesis like return (<demo /><test/> ).
+props is an object which is used to pass the data from another component. - this is also a code optimization technique.
+props is an object so we cna destruct it also to render the data in html.
+We can add the function inside another function.
+
+We Cannot use the class keyword to apply the class to the element, we need to use the className, since JSX gets compiled into JS so it treat as JS class like class parent.
+
+-To pass the props from parent to child we can wrap all types if Datatype in {}.
+-string we can pass in "", rest params like Number, expression, Array, variable, Object, we need pass in {}.
+
+
+
+
+command to open the sandbox editor - react.new
+in case of react vite project to run the project - npm run dev 
+vite is responsible for building the reactlarge project setup - it will convert/optimized the js code, since react uses the JSX which means HTML in js.
+
+-----------------------------------------------------Udemy React Course -------------------------------
+
+
+React is a library for building user Interface.
+it is a JS library for building User interface.
+JavaScript is used to load the page, fetch the data, for  smoother animation like in Netflix platform without reloading the full page.
+
+Q --- we can do everything in js then what is use of react library.
+-writing the complex code in js becomes cumbersome.
+- complex js code can become error-prone.
+-react offers a simple mental model.
+
+Why component needed in react 
+- components is the building block of application.
+- once we create any component we can use it multiple times whenever needed.
+- In react in component, we can add its related code at once place like css, html, ts logic.
+-we can pass the different data to the component.
+
+
+- To call the file as a component, then file name must be start with capital (uppercase) letter & it must has a returnable Content (JSX code) HTML inside js.
+
+- ways to add the component in another comp - <Demo />  or <Demo><Demo/>
+
+- we can add the expression in {2*2} {myArr[2]} - which is called as dynamic value.
+- To pass the data to another component is called props.
+
+Flow of react Application -
+1) index.html - src of jsx file is added in this file which is index.jsx
+2) index.jsx - it has the div element with id root, & in this file we passed the <App> Component.
+3)App.jsx - it renders the html & corresponding component.
+
+
+Ways to pass the data to the component
+1) Object destructuring -- core[0].name
+2) spreading whole object - {...core[0]}
+3) concept =core[0]
+
+-- For CSS, we need to import the style file in related jsx file with name.
+if we use the <Core>Component<Core> component selector in this way -  then component name will not be understandable by react.
+-we need to add the input property to the component TabButton(label) -- <TabButton>{component}</TabButton>
+
+
+
+<li>
+<butto>{label}<button>
+</li>
+
+-Listen TO EVents
+- onClick=handleClick() -- create the function in component & add it by adding the onClick props
+-- custom events 
+
+-Component that uses the another component is the parent component.
+- like function parent(){
+return (<>
+<Child/> 
+</>)
+}
+-- In above case child component is added in parent hence parent is parent component.
+
+
+
+-- useState
+1) we cannot call the hook outside the app function.
+2) we should be placed the hook at top, cannot add it in if else any block.
+3) We cannot add it inside the nested function  like  function app(){
+function handleselect(){
+useState()}
+
+}
+4) Each component gets its own state.
+
+All the function that are started with use that are the React hooks.
+useState - component specific state.
+it will accept the initial value.
+it will return the array with exactly 2 elements.
+1st element will be the current execution of current comp 1st time, when app component gets load again then we get the updated value again.
+
+
+-conditional Statement to rendedr the content basis on condition.
+- we can add the condition in ternary operator -: {selectedValue ? "render' : 'blank'} 
+- we cannot return the 2 statement once, we can only return the one single statement.
+- hence we have wrap the multipline code into div which is acta as a parent element for this
+- but due to this we face the unwanted div element in UI
+-SO to Avoid this we can use of fragment element tag to wrap the code.
+- Now we can just only add the empty close tag also acts as a wrapper element.
+
+
+Children Prop --
+1) when we pass any content between the component tag that is assigned to props.children, & that content will render in between the component.
+2) we must need to destructuruing the object with children keyword, since when we pass ythe data in between the compoenent tag it treats as props.children, hence it will render the content.
+
+
+useState- 
+useState is usd ot store the dynamic data.
+1) const [initialValue, renderFunction]=useState();
+2) InitialValue -- itis the initial deafult value passed to the useState function.
+3) whenever app gets re-render, loads again then function will call.
+4)  renderFunction(){  }
+
+
+passing the props/ Forwarding the props to the wrapp element -
+1) to pass the classname, id, function to the child component we can use spread operator to send the props like <Button className="btn-demo" onClick={()=>{}} id="btn-toggle">
+2) inn child compoennt function Button(...props){
+<button {...props}></button
+}
+3) whatever we pass to the props button comp will get it.
+
+
+we cannot use the hooks inside the if else block.
+To use the hook inside the if block we can use the "use" Hook.
+
+Default Porps -:
+
+1) we can pass the deafult props alos by assigning the value in the input params.
+2) function Header(headerTitle = "React Header")
+ 
+Default Web content -  we can add gthe default web content in index.html which is not frequently changed.
+
+--Lifting the state up
+1) Why it is important
+2) Since every component has its own state.
+3) so it doesn't sync for all component, so keeping the state in sync with component we need to pass the state from parent to child via props.
+4) 
+
+
+** Possible ways of Error
+1) uncaught typeError - name undefined means referenc object is have something issue in it.
+2) when we play with number make sure we take the input in number type else we face the NAN issue while doing any calculation, since "" + number it will append the number with blank string.
+
+......................................................
+
+STATE VS REFS
+
+--When state gets changed app gets Re-render hence app gets updated with latest value.
+--but refs is different, when refs gets changed app doesn't re-render again hence UI wonyt    update with latest value.
+- Hence when we want to show something that has been changed on UI, then we hav eto use state.
+-when something changed behind the scene, then we can prefer the Refs.
+
+Refs -
+
+-it doesn't cause the app to rerender.
+-We can use the refs to get the access of DOM element.
+
+
+
+UI click the button add to cart, event will dispatch, it will goes to reducer, reducer will listen then event & update the value & store it in store, so UI will update,
+
+***Portal in React
+1) By default, react renders the component in the Root node.
+2) so, sometimes like for Tooltip component, overlay, toast component we want to render the component outside the Root node, so this time we can the portal to render the component.
+3) we need to wrap the HTML or component inside the createPortal method,& 2nd parameter will be the element reference in which we need to render the component.
+Example ---- document.getElementById(''body'); 
+
+
+----Prop Drilling
+1) passing the data through multiple components.
+2) It means directly send it tothe required component A -> B 
+data is passes from A -> C -> D -> B
+
+
+   
+****Context API in React-
+1) we need to create the context which will provide the initial value, it can be number, object or array or any function also.
+2) whichever component want to the global value, we can pass through the context API.
+3) wrapping the component inside the context is known as providing the context.
+4) we need to wrap the component inside the provider to get the value of context API.
+5) To avoid the props drilling, we need to use the context API.
+6) If component A update the state of context & component D consumes the context
+  then component D also gets updated with the latest context API state. because when context API state gets updated both component gets re-render.
+7) If we dont wrap the component inside the provider then that particular component dont access the Context State.
+
+
+steps to create the context API.
+1) Create the context.
+2) Create the provider.
+3) create the state
+4) need to pass the value to the provider so that those component wrap inside the provider they can access the context state.
+5) We can get the state of context using the useContext in related component.
+
+
+
+---------------------------------
+
+******Side Effects
+-Side Effects are the task that dont impact the current component render cycle.
+-navigator object provided by browser gives the users location.
+-it will take some time to fetch the geolocation details so by the app gets render component gets render in browser, we cant do any operation related to geolocation.
+- we can use the useState hook to set the sorted places basis on geolocation value & then app gets re-render again, but in in this case we might fall into infinte loop.
+- TO avoid this we have to use the useEffect loop.
+- the function or code inside the useEffect hook gets render/call once the whole APP component gets render completely.
+- like rest of the hooks, useEffect hook doesn't return anything.
+-fallbackText - is passed to show the text since fetching the geolocation user data might gets some time till that passed text to fallback Key is appearing on Browser.
+- we cannot add the function inside any function in React, it violates the rule of react.
+-we can use the Hook directly at the root level.
+
+
+
+useEffect-
+1) useEffect is the hook in react used to avoid the side effect.
+2) sideEffect means the action which impact the component UI.
+like Dom Manipulation, API call, Timer.
+3) so in component any state gets then whole component gets render every time, so unwanted function, Api calls, assign the variable value calls on every render, so to avoid this we can use the useEffect.
+4) whatever code we dont want to run on every change in component we can add it inside the useEffect hook.
+5) second parametwre will be the dependencies arrsy, which means if we pass the empty array as 2nd param then inside function will call only once time after whole component get render.
+6) if we want to run whole code on state change we can pass this value to the dependencies array, then when pass state gets  changes, useEffect code will call.
+
+
+------------------------
+HTTP Request
+
+1) We cant connect the react app directly to the backend because of browser security concerns, since DB  credentials gets exposed to the end user & end user can manipulate the DB data directly.
+2) We need to communicate the DB via HTTP.
+3) we can store the data in localstorage also but that is specific to browser, so getting the data from server we have commnucat over HTTP Apis.
+from localstorage we get the data synchronously.
+4) While getting the data from DB it takes some time.
+
+--fetch() method is used to call the api it will return the promise, add then method to resolve it then to convert the data in to json we ca use the response.json() method & finally will get the response data from api.
+-- By Deafault, fetch method is called the get method, but we can use it to call the another HTTP method also, we need to pass the object we can inside that header, content-Type, method type.
+ 
+
+
+
+-----------------------------------
+Form Input
+
+- Form Input means the collection of input value.
+- form is basically a HTML element, we need  to get the input value from user Input extract via many ways like formData object, refs etc.. & validate the data & show the Eror message to the end user for better Experience.
+- class & for in  label element is the native JS attribute, hence  we cannot us eot on JSX code.
+- Form element has by default behavior, like when we click the button inside the form  element request goes to the server & page gets refresh every time.
+
+-Default button has type="submit" hence it hot the req to server so to prevent this we can use 2 method.
+- add the type="button"  & another will be we can prevent deafault behavior using event.preventDefault.
+
+
+
+
+------------- GET the User Input
+
+we can extract the user INnput via multiple ways - 
+1) using useState, & on user changing input we can call the setState by taking the value from event.target.value.
+2) but for this we need to add the state for each input filed, so to avoid thois we can use tehe single state by passing the idenfire to it.
+3)Another way, easiest way we can use the refs also to get the user input.
+but using ref also we can fall down into trouble since we need use the multiple ref for each input, if there is multiple inlut field we may face issue while resetting the ref value.
+4) Proper way to get the formData is used the formData object on form.
+5) formData is the object given by the browser not by the react.
+6) need to pass the form to this object by using the event.target.
+7) make sure each field has the name attribute to get the access of each field.
+8) we can use get method on each form field to get the user input value.
+
+--------------Reset the form
+1) for there is 3 types like submit, button & reset, so reset type is also we can use to reset the form.
+2) If we are using the state in form then we can pass the blank value to setFormvalue method to reset the form.
+2) if WE are using teh ref we can pass the ref.current.value ="" but again this is not good approrach since component will re-render again & again.
+3)If we are using the formdata object to get the user input we can directly called the reset method on form.
+4) using event.target will get the whole form 
+
+
+
+
+
+
+-- Validation in form
+- we can use the required attribute, also type=email attribute on input element to use the built in validation by browser.
+- for password also we can add the minlength attribute.
+
+----------------------------------------------------------------------------------------
+FORM ACTION
+
+- IN latest react 19 version we can use the form action
+- its basically a props with name action we pass to the Form.
+- assign the form submit action to the action props.
+- on submitting the form the formData will reset by default.
+- once we ssubmit the form, there field gets reset, so we cant get the fomrdata to validate .
+- So to get the formdata after submitting & basis on that to validate that data we need to the hooks which is useActionState hook.
+
+- useActionState -wants the action function as the fist params.
+- 2nd params will be the initial form State to  validate the initial value & updated value.
+- useActionState will return the 1st param as state of form, iinitiallty it will return the initial value & ince the formAction gets submitted then it will return the updated form Value.
+-2rd params will be the pending state - it will provide the state of form in async way.
+- when we submit the form form gets submitted & inout fields gets cleared.
+- hence we need to pass the another object to the errors, so that after submitting also value keeps in that object.
+- we can pass that value to the input field to the defaultValue Props by acceesing that formstate.
+- if all the input field are validates as per validation then only after submitting the form all filed get reset, since we return the empty object to errors.
+- if we want to add any value to the input field  after resetting we need to pass to return  object.
+
+---------------------
+- NEW hook which is used to determine the form state, whether it is submitted or not.
+-but this hook we cant use in form component.
+- we need to create a sperate component to use this hook.
+- useFormStatus hook is used to check the formStatus whether it is in pending ior fulfilled state, to disable the form button accordingly.
+- we can add th multiple formaction in one single file.
+- also we can add the fomrAction even on different HTML element not only on form tag.
+
+
+------------------------------
+REDUX IN REACT
+---------------------------
+
+1) To maintain the state globally in application
+2) Local state - state which i related to single component only.
+   Cross-component State - multiple components may effect this state like modal overlay.
+   APP-wide state- suppose like authentication state we need in whole app.
+we do this using the pasinhg props, useContext or useReducer.
+but passing the props & props drill down everytime it becomes cumbersum
+--Redux is state management system for cross-component or APP-wide state.
+3) In more complex App, we can face the isse of deeply nested provider element using context API, performance is  also slow down while using the context to store the state.
+4) TO Manage the data/state globally react uses the Redux architecture.
+5) node js allows us to run the JS code outside the browser.
+6) Components dont directly update the data of store.
+7) Reducer function is used to update/mutate the store data.
+8)  components needs to subscribe that store data to listen the global state.
+9) Action - it is js object which describe the kinf of action which will perform the reducer.
+10) Acti0on gets passed to the render function & subscribe component will update accordingly.
+
+Reducer function is js function which take the 1 input - old state & dispatched action & both gives the output.
+- Reducer will take the default value as a 1st params & 2nd will  be dispatch Action.
+- & then we need to pass this reducer to the store.
+- now we have to connect this store to the App.
+- useSelector Hook is used to getting the data outside the store.
+
+- we cant hardcode the value everytime like increment by 1 & decrement by 1.
+- we can pass the value to the action & from that we can take that value to pass to the function.
+- on clicking the togglebutton will call function which will dispatch the event of type toggle.
+- will listen this dispatch event in reducer to change the state.
+- will listen for this action type (dispatch event ) & then return the updated object.
+- to get the value from store will use the useSelector hook to get the value.
+- when working with react redux, never change directly the original state by overriding the object. since object & array are the reference type in js.
+- we must need to return the whole state object.
+- if we pass only 1 state by excluding other, so for other state it assume that undefined so we fall in error, hence in reducer we musr need to pass the whole state object.
+-
+
+----------------------RTK ------------------------------
+- To pass the store value globally to app we need to wrap <App/> inside the privider & need to pass the store props to provider.
+-redux is included in redux-toolkit, so if we are using the reduxtoolkit then we can remove the redux dependencies from package.json.
+- There is another package for redux which is redux- toolkit.
+- which makes the redux concept & its syntax easier.
+- Redux-toolkiut internally uses the another package which is , hnce we must avoid the overriding the object directly.
+- Like in redux we need to createReducer & will pass the initial State, action to it then will chceck for each dispatch event, to trigger the function accordingly, thats not the case in RTK, we just need to pass the function dont need to check the dispatch type.
+- by using the createSlice method will pass the name of reducer, its initial state, & reducers object.
+-To create a store there is method which is called as configureStore we have to pass the reducers to this function.
+- we can pass the multiple reducers to the configure store in RTK.
+- by using the RTK, instead of passing the type to dispatch event we can directly call the action name from reducers, RTk will pass the special type of unique identifier to every dispatch event.
+- 2nd argument we can pass the value, RTK will pass this value in payload key.
+- so when we want  to extract this value we need to use he payload key to extract it.
+- we can create multiple slice for each state in RTK.
+- we need to create the store & passed the reducer functions to its.
+- useSelector - this hook is used to get the state of from store.
+- useDispatch - This hook is used to get the access of dispatach event so that we can change the state.
+
+
+--------------------------------------Advanced Redux ---
+  
+- Reducers must be the pure, side effect free & synchronous code hence we cannot add the this type of code inside reducers.
+- We have the useSideEffect & useReducer to update the state without side effect.
+
+
+
+------------------------React Routing --------------------
+- IN react, react-router-dom package gives the roting configuration for react app.
+- It provides the createBrowserRouter method, we have to passs the array of object to this function.
+- create the routes with path & element name like {path :'/', element : '/Home'}
+- In this way we can add the routes to the routes array.
+- like in angular we can provide the wrapper like parent component, inside that rest of the
+children component will render.
+- so for blank route will pass the component which contains the navigation link.
+- For children key will pass the children array.
+- for navigation between the routes or to add the route kink in UI, there <Link to="/Home">Home<Link/>.
+- In Link tag need to pass the path to "to" attribute.
+- TO unknown/ wildcard routes we can pass the Error page/ Component to the errorElement key.
+- To add the style to the Active link, instead of <Link> tag we can use the <NavLink>
+it provides the callback function with isActive variable with booolean value basis on this we can the active class.
+- To Navigate programmatically between the route, on clicking button we need to use the useNavigate Hook, which provides the navigate() method, just need to pass the path to the navigate function.
+- For Dynamic routes we have to use the :Id inside the path & we can get acess of this ID using the useParams Hook.
+- Relative Path vs Absolute Path.
+- relative path will append to the currently active route & absolute path is started with the / so it will directlty in the URL.
+- To load the data from backend, every time without needing  sending the request its bad.
+so we have the functionality like when we want to send the request on particular route, we have the loader key which need s to configure in routes array.
+- It will fetch the data & return it.
+- To listen this data we can use the useLoaderData hook.
+- so This loader data we can access once that route gets load & its children component, rest of the above component dont get access of this loader data.
+- we can create a loader function separately in another file & by exporting & importing in route file we can passs the function name to loader property for leaner code.
+- by Default, React router loads the page once that component fetch the data from backend  till that it stays on same page.
+- but it gives the bad user experience.
+- useNavigation hook is also there for showing the loading state, we need to check state, if it is loading we can show the loader.
+- if we create the seprate loader file for loader configuration, we can add the browser function like localstorage, fetch api, but we cant use the useState etc hook inside the loader function,.
+- we also have the useRouteError Hook to handle error with proper message.
+- We also have the json() utility function to throw the error.
+
+
+  
+-----------------------------------useLoaderData() -- -
+
+-This hook is used to acces the data fetched by rouets loader function.
+- loader is function we can used to fetch the data, so that user wont see the blank page.
+- using loader we can fetch the data before routes loads.
+- without loader UI loads first, then shows the loading spinner & then data gets appear.
+---------------------------------
+
+useRouteLoaderData()
+
+- suppose if we want the loader data in multiple component, so instead of hitting the API in every component. we can use the useRoutLoaderData hook.
+- using this hook we can get the access of loader data in multiple component. in routes array we need to give the id & passing that to this hook, will get the data fetch by that loader.
+
+Example - from event detail page we need to pass the data to edit event page, so on both component we need to use this hook.
+- this hook will pass the data to its parent & rest of the children routes.
+------------------------------------------
+
+- To send the data from frontend to backend we can use the action.
+- we need to create the action function in this will get the data from req.body & hit the request using fetch method.
+- once the data post to the backend we can navigate to another routes via  redirect() method. we need tonpasss the route URL to the  redirect method.
+
+
+---------------------------------------------------
+- We can use the action function to delete the events or delete any data from backend using action.
+- need to pass the action to the component routes in which we create the action function.
+- useSubmit() hook return the submit function, which we can use to send the request.
+-it triggers the matching routes, alos we can pass the http method to it like get, post, delete.
+
+--- useNavigation() -------------------------------------------
+
+- we can use the useNavigation hook to get the status/state of form.
+- on submitting the form we can check the form state & in that there is loading, submitting, idle state, so basis on state we can update the UI.
+
+------------------------------------useActionData() ------------------------------
+- we can use this Hook to get the action data.
+- like we can use the data return by action.
+- suppose backend returns the response & it consist of validation error message.
+-  we can show that in UI by using this hook.
+-----------------------------------------
+**useSearchParams Hook
+
+- To get the Route Query params we can us the useSearchParams() Hook.
+- params in URL after ? it is known as Query params.
+
+
+- Form element from react-router-dom--- has the action, it means when we trigger the button  
+
+---------------------------------  Deployment of React App --------------------------------
+- once development is done we have to upload the app on different server so that end user can access the application.
+- uploaded app must be bug free & optimized version, since in complex app there is multiple routes & too many component imports & we need to render the component, pages as user visit the webpage.
+- hence we need to take care of imports & all by using lazy loading technique.
+- Lazy loading -> it means the load the module or component lazily since on initial render we dont require their route data.
+- to implement the component lazily on route -- dont import the module on top level, import it under the route object by providing path to loader function it gives the promise, using the .then method we need to resolve the promise & call the loader function.
+- we need to wrap the element inside the <Suspense></Suspense> tag from react, also we can provide the fallback text till render the lazy page.
+- If we are loading some routes lazily the after generating the build, it consist of multiple min.js files.
+
+
+--------------------Client side rendering
+- we have created the static website so it consist of the HTML, css, js code all that is rendering on client browser, nothing is rendered on server side.
+- Server side rendering means page is get created on server from backend & then is passes to client.
+- we can use the firebase for static hosting, need to install firebase package in app, configure it & deploy it, it will give us the final URL to access the App.
+
+- ----------------------------------------------Tan Stack Query - React Query
+- It is used to send HTTP request & keeping frontend in sync.
+- As a developer we must need to send the updated data to the end user, for this either we have to cache the data in memory, so that if user goes outside from app & again come back to website they should see the updated latest data without refreshing the tab. so this type of task get easier by tanstack query.
+- useQuery({
+  queryKey : ['events'],
+  queryFn: fetchEvents});  -- for send the request we need to create a function & passs that function to the queryfn & pass the unique identifier to the queryKey - so that by that identifier data returned by the fetch API, we can cached & used in another component.
+- we can also use the Axios function from 3rd-party-library to call the API request.
+- useQuery() - Mostly used to hit the get API request, we can also used to hit the post request by hitting the post method in passed function. but useQuery gets triggered as component render.
+- so post request we want to send on some action like submit the form, hence there is another hook in tabstack Query which is useMutation().
+
+
+- Previously before tanstack query we heavilt depend on useEffect to call the API & useState to maintain the state, using tanstack we get rid of all this hook.
+-- const {data, isPending, isError, error}=useQuery({
+  queryKey : ['events'],
+  queryFn: fetchEvents}); 
+
+- data - will get the data return by the fechcevents function.
+- isPending - will give the status of sending http request.
+- isError - we need to catch the error in fetchevents function, so if there is any error we get it in thi var.
+- error - will get the full error thorown by the fetchevents function.
+we can use this variable to show the loading & error on UI.
+- when we leave the tab & visit again, to get the latest data, fetch function automatically calls by tanstack & update the data on UI if there is any.
+
+
+**** const { data, isPending, isError, error } = useQuery({
+    queryKey: ["events"],
+    queryFn: fetchEvents,
+    staleTime: 5000,
+    gcTime: 1000,
+  });
+
+-- whenever we switch the tab means whenever we leave the page & revisit the page. tanstack will call the fetch api & API request gets called, actually it takes the data from cahce so that we dont need to wait for the data.
+- by queryKey identifier it fetches the cached data by seeeinf the same request.
+- Also it send the request when we revisit the page.
+- so for limiting the http request to call we have the staleTime key - to pass the interval in seconds, like we pass the 5sec so req will hit after 5 sec from revisit the page.
+- similarly we also have the key for storing the cached data - gcTime - till the pass time data will stored in cache after that it removed from cached, will get the  data from API.
+-By Default both have 0 sec value.
+
+- Signal will get by react Query to pass to object 
+
+- React Query passes some default object to queryFn, it consist of queryKey which is passed identifier & signal.
+- sometimes passed function of useQuery we dont need to trigger, for this we have the enabled key - to pass true false value.
+- if we want to call the useQuery function we need to set enabled: true.
+- or else we can also conditionally pass the true false value to it.
+- like in searchEvent, if user search has value then only we can call this function by passing the value to it.
+- similary, isLoading property also there for updating the UI.
+- isLoading property only updates as true once the enabled property gets true.
+
+
+
+-------------------------------------useMutation Hook --------------------------
+
+-useMuatation hook is used to send the post Request, also this hook dont call default, we need to call it manually.
+-  const {mutate, isPending, isError, error}=useMutation({
+    mutationFn : createNewEvent
+  }) 
+-- similarly like queryFn, it also give the mutateFn() - to pass the post request function, it gives the mutate to call the function wherever needed.
+- suppose we need to call the API on form Submit so in this function formSubmit(){ mutate(formData)} -- call in this way, also craeteNewEvent function wants the formData, which will passed to the mutate function.
+
+-- whenever we send the data to DB, after successfully submitting the data we need to navigate the user to the different URL & also we have to quickly show  the added data to the get request.
+- There is onSuccess function which will trigger once the data gets submitted successfully, in that callback function we can use the navigate method to navigate the user.
+- to show the recently added data quickly will use the invalidateQueries on queryClient.
+ 
+
+------------------------- pop up the Delete Modal----
+- For deleting the event we can use the Modal component on clicking the delete button will pop up the modal to take the confirmation from user, for this will use the state, when user click the button will set modalshow value to true using state & by clicking Yes or no will set the value to false.
+- while using the more than 1 useQuery will get the error for return parameter like isPending, is Error, error so for this we can use the alias for 2nd useQuery params  like  isPending: isDeletionPending.
+
+-------------------------------------- invalidateQueries
+- using invalidateQuesries data gets refetch quickly.
+- by passing refetch: none -  it dont fetch the data quickly.
+
+queryClient.invalidateQueries({queryKey : ['events'], refetchType: 'none'})
+
+- If we update the formData & close the modal then it doesn't fetch the latest data if we dont use the invalidateQueries, so as we update the formData & jump to all events page to see the fresh data, we need to used the invalidatQueries.
+
+
+
+-------------------------- loader function with fetchQuery() to get the data / action function to edit the data ------------------------
+
+
+- loader function gets execute before rendering the component by react.
+- we can fetch the data using the useQuery from tanstavj query.
+- we also have the fetchQuery function from queryClient.
+- loader alos fetch the events data & useQuery also fetched the data but useQuery will trigger again on visit the page to get the fresh data, initially loader will get the data & useQuery use the cached data since we are using the same identifier, same quqeyKey.
+- basically it is the router approach, since we will attach the loader function with route so on loading that route editloader function will call.
+- loader function is call to get the data. specially for (GET request).
+- action function is called to send/ edit the data (POST,PUT, DELETE) method.
+- this methods we can use with react router.
+- both this same like useQuery (loader), useMutation(useMutate).
+
+
+-------------------useSubmit Hook------------------
+-  useSubmit hook is used to submit the form.
+- generally form is submitted from via submit button, on submit buttin action will trigger.
+- so if we want to trigger the submit from inside the code not from form then we can use the useSubmit hook, it provides the submit.
+- to call the submit function.
+
+---------------------useFetching-------------------
+- useFetching is used to fetch the progress of any request, where anywhere in application data is fetching currently or not.
+- it return the value in number like 0 or greater than 0
+- if app fetching the data then fetching variable has value more than 1.
+- so basis on thi value we can show the progress bar component or etc.
+- It returns the 2 values 0 or 1 depending on state.
+
+
+----------------useNavigation Hook
+- it gives the 3 states - idle, submitting, loading
+- initially it returns the idle state .
+- when we start sending the data like submit, update then it returns the submitting state.
+- once data gets submitted & it call the get then it return the loading state.
+- while submitting the form we set the method, so it takes the reference from their to return the state.
+
+for getting flow is  - idle - loading - idle
+for submitting - idle - submitting - loading - idle
+
+
+
+------------------------------------------------- Context API
+-context APi is used to manage the state globally & passed the state to the multiple component
+- we can also use the usestate hook to maintain the state & pass thorugh via props to another component, it is called as props drilling.
+- because of props drilling we send the state via props to the unwanted component also.
+- so to avoid this we can use the context api to omit this.
+- by using createContext({} - we can create the context & to provide the context value we need to wrap the component inside the context Provider.
+- const CartContext=createContext({}) - we can pass the any value to the context, we have to wrap inside the provider.
+<CartContext.Provider>
+<App/>
+<CartContext.Provider/>
+
+-- so to get the contextValue - we need to use the useContext(CartContext) Hook to access the context Value, also we can use the use hook & pass the contextObject to use hook that is also fine.
+- use(CartContext)
+
+- we cannot useCOntext the Hooks inside any block, use hook we can use inside the if block
+- we need to pass the value={{items:[]}} - to the contextProvider else we fall into error.
+
+ctxValue={
+items: items,
+addToCart: addedToCart
+updateCartCount: updateQuantity}
+
+<ContextProvider value={ctxValue}> will get the whole ctx object in accesing the useContext then we can call the passed function. 
+ 
+- useContext will return the object which we pass to createContext.
+- we can also pass the repeated function to the context api also .
+ export const CartContext=createContext({
+    items:[],
+    addItemToCart: ()=>{}
+});
+
+- we can access this function in another component, so instead of passing the function via props we can use the contextApi also.
+- whenever contextValue gets changes react re-render the component to sync the UI.
+
+- in complex application we can face too many context so we might fall into messy code structure, hence we can separate the context provider logic into separate file.
+- Like useState, its provider function & provided ctx value object.
+
+export default function ContextProvider({children}){
+
+const [state,setState] = useState({
+item:[]
+});
+
+create a function to pass to ctxValue
+
+const ctxValue={
+items: initial state,
+ functionName : createdFn}
+}
+
+return <CartContext.Provider value={ctxvalue}>{children}<CartContext.Provider/>
+wrap all the code of <App> component inside ContextProvider.
+
+--------------------------------   Diff between the loader function vs useQuery -
+
+-> loader function don't directly navigate to the component until loader function fetch the data.
+-> once data gets resolved from loader function then only navigation will happen.
+-> we can access the data return by loader function using the useLoaderData() hook, it will return the exact data return by loader function, when we dont want to navigate the user before receiving the data we cna use loader.
+-> if response take too much time to load the data form api then useNavigation state five the different state like submitting, laoding, ro show the loading indicator on UI.
+
+--> useQuery -
+- This function gets called when we land on component, or component load/ mount.
+- using useQeury we can reduce the unwanted Api calls using the queryKey, if same we pass the same userKey in different component, then because of same queryKey it will fetch the data if present in cache, else it will call the fresh call.
+- we can pass the staleTime & GC time which is related to call the fresh api once staleTime is ended, till page will get the dta from cache memory.
+- using the queryKey, Api gets data from cache instead of calling the fresh call.
+- gcTime - it is the garbage Time, it means once component unmount, user will navigate to another page then query become inactive then gcTimer will start & once time endsup, then cached data will remove from memory.
+- if another page is alos uses the same query then query is still active so gcTimer wont start.
+- id we dont want to call the fetchfn as user landed on page then we have enabled: false fn.
+- Till getting the response from api useQuery return the object which has isPending, isError, we can use this to show the Error or loading indicator.
+
+
+->>>> useMutation
+- This is used to call the post, fetch, put request this will return the mutate fn, by using tyis we can call the api.
+
+------------------------------------------------------------
+Optimization strategy in React.
+
+IMAGES
+1) When a page loads, the browser: Parses HTML, Finds resources (images, scripts), Decides priority.
+2) <img src="hero.jpg" loading="lazy" /> Lazy loading delays the LCP image, Browser does NOT prioritize it.
+3) <img
+  src="/hero.jpg"
+  fetchPriority="high"
+  alt="hero"
+/>    ------- This tells browser: This is important, load it first.
+4) for main page, we must render the images quickly, so we need to use the fetchPriority="high", for product listing page we need to use the loading="lazy", so as user scroll then & goes out of viewport then images will download,
+5) prefetch the data 
+
+
+
+
+
+
+
+
+ 
+ 
+
+
+ 
+
+
+
+ 
+
+
+
+
+

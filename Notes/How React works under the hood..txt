@@ -1,0 +1,44 @@
+How React works under the hood.
+
+- HTML -> Dom  --- Render Tree -- > Reflow (where calculation of each element is happened)-> Repaint (html gets render in browser).
+- css  -> cssom
+
+- Actual Dom - react never changes the actual dom directly.
+- Whenever there is change get happen in any component, then react will create the Virtual DOM only for that particular component & compare with old(previous) DOM, if there is any changes appear then react only update that part in DOM. rest keep same.
+- Initially index.html get called, there we had linked the main.js.
+-from main.js, react call the app component which will be render in root.
+- from App component react create the tree structure for rest of the component. & then react wont create the virtual dom for all component, it will only create the virtual dom only for trigger component.
+- while comparing with previous DOM React check with the value is there is any change in value, so suppose if in any component we are passing the array to the useState([1,2,3]); & on button click we are pushing the new item to the array, then react wont update the array on UI, since non-primitive types is store in reference type, so by pushing the new element to the array we dont change the ref, hence it wont update.
+- for Updation we need to spread the array element & then push new element to the array in this way we are updating the ref of array element, hence UI will update.
+
+--KEY -- we have to attach the unique key to the each list element, because while comparing it will update the all list again, react will render all list element again.
+- if there is unique key then it will compare with key & content, then react will update only required changes.
+- hence we strictly not allowed to attach the index also as a key.
+- Internally react creates the DOM nodes & then compare, here will improve the performance since with attaching key react will know only 1 element.
+- IF we dont attch thekey with list element then by default react will take the index as key, but sometimes it will create the confusion while updating the UI.
+- if we dont pass the key then it will consider the key as a index & store the state for each element keywise. 
+- for example- Key = index 2 - state is 2 then after re-rendering also it wont update the state with new  value it will take the value as 2 as from previous index basis.
+
+
+Fibre Architecture in React ----
+-  
+
+
+
+How Browser Works.
+ 
+- Whenever we type any URL in URLBAR then it will first go to the DNS.
+- Domain Name System - it will find the IP address for the website url.
+- then request will trigger.
+- there are different protocol which servs the different purpose.
+- like In HTTP - 1st TCP connection gets established, then it will  check if server wakes up, then server will reponds to client/bworser whtehr is awake then by sending the response from browser connection gets established.
+- in UBBD protocal it is used for streaming platform where it dont wait to create the connection with TCP, it will dierctky start sending the response from serve to browser.
+-also for some protocol, server send the data in packets format.
+- when server sends the HTML, it will send the token where browser check the format of file to render in browser. which is called Tokenization.
+-then DOM gets created with tree structure similarly CSSOM alos created where it has the stylling classes, then by combining together it crates the Render Tree, where style  gets applied to the HTML. then page gets rendered.
+- till JS isn't linked to the HTML, 
+- once JS gets linked to the HTML then after rendering HTML, JS gets executed & it will manipulate the DOM & again render parse the HTML render the HTML in browser.
+- for that we can also pass the JS initially before HTML, then JS manipulates the HTML & then HTML gets rendered. but till that it stops the HTML execution.
+- so for resolving this there are many ways to render the JS parallely or after rendering the HTML which is async & defer.
+- if we use the defer attribute for rendering the JS - then HTML parsing gets started, paralley if it founs the JS tag tehn it will download - once HTML parsing is done then JS gets Executed.
+- where in async - HTML parsing started --> when it finds the JS then it start download once it download then quickly it will stop the pasrsing & execute it.

@@ -1,0 +1,46 @@
+{
+  "opinions": [
+    {
+      "id": 1777370088938,
+      "votes": 9,
+      "userName": "daad",
+      "title": "daadadadadad",
+      "body": "adadadadaddadadad"
+    },
+    {
+      "id": 1777370061533,
+      "votes": 1,
+      "userName": "dadada",
+      "title": "dadadadadddd",
+      "body": "adadadadadadaddadad"
+    },
+    {
+      "id": 1777368178984,
+      "votes": 4,
+      "userName": "xax",
+      "title": "aaddaadada",
+      "body": "dsadaddd9799a7d9duai"
+    },
+    {
+      "id": 1777367165447,
+      "votes": 0,
+      "userName": "dad",
+      "title": "why angular use widely?",
+      "body": "dadadadsdsdsdsdsd"
+    },
+    {
+      "id": 1,
+      "userName": "Maximilian Schwarzmüller",
+      "title": "Do yourself a favor and learn React!",
+      "body": "React is an amazing JavaScript library!\n\nDespite all it's shortcomings.",
+      "votes": 0
+    },
+    {
+      "id": 2,
+      "userName": "Maximilian Schwarzmüller",
+      "title": "React has more depth than you might first think!",
+      "body": "React is a great library to learn, but it's not just about the basics. Dive deeper!\nFor example with this course!",
+      "votes": 0
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+DOCKER
+
+
+**Installation of software before docker
+
+- Before Docker developer needs to installed & configure the all services directky on theri local machine. Example - Postgre Sql, Redis for cache, Mosquito for Messaging etc.
+- with their proper version of software.
+- Installation of each software is different on each OS env, like window Linux, or MAC.
+- there are highly chances of something to be wrong while installing the services.
+- suppose if app uses the 10 services, then each dev has to install the 10 services locally.
+
+After Docker -- Container-
+
+- using container developer just need to call the docker cmnd to fetch the image from serve to install the services irrespective of OS. same cmnd is applicable for all operating system.
+- It makes the eprocess easy, faster & error free.
+- since every dev has the same version of software.
+
+
+**Deployment of App before Docker 
+
+-before Docker installation & configuration all happens on server, hence there is also chances of version mismatch. this is handle by devops team.
+- miscommunication between the developer & devops team.
+
+** After Docker
+-Instead of textual, everything is packaged inside the Docker artifact.
+- Run the Docker command to fetch & run the docker artifact.
+- Install Docker runtime on server then run the docker container
+
+
+-kernel is responsible for handling the hardware like CPU, hard disk.
+-Docker images are light in weight with the size in MB where Virtual machines has in GB.
+- Docker is compatible with Linux, Virtual machine is compatible with all OS.
+- Docker desktop are compatible with all types of os.
+
+Docker Image 
+-An Executable application artifact.
+-it includes the app source code, but also complete env config.
+- Command to see the install Docker images - docker images
+
+Docker Container
+- we run images to run the container.
+
+Docker Registry/ Docker Hub
+- In this there are multiple already created images are available fof different services.
+- we need to run the images to run the container by using docker pull imageName : tagname
+Docker hub is the default registry so we dont need to tell any config on cmd to take the images from hub repo.
+
+To download the docker image
+- docker pull imagename: tagname
+
+-To run the image
+- docker run imagename: tagname
+- It will create the container & start the container
+
+
+- to see the running container
+- docker ps
+
+**if we hot ctrl + c = container will end up
+** we dont need to download the docker images, we can run directly the command in cmd to run the images for all those available on docker hub
+
+
+
+ 
+
+
+ 

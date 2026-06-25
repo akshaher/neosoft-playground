@@ -1,0 +1,48 @@
+.register-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(31, 111, 235, 0.12), rgba(0, 168, 132, 0.12)),
+    #f6f8fb;
+}
+
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  background: #eaf2ff;
+  border-radius: 8px;
+  margin: auto;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-circle i {
+  font-size: 32px;
+  color: var(--slm-primary);
+}
+
+.card {
+  border: 1px solid var(--slm-border);
+  border-radius: 8px;
+  box-shadow: var(--slm-shadow);
+}
+
+.form-control,
+.form-select {
+  height: 48px;
+}
+
+.btn-primary {
+  height: 48px;
+  font-weight: 600;
+}
+
+small.text-danger {
+  display: block;
+  margin-top: 4px;
+}
